@@ -35,8 +35,12 @@ export async function logout() {
 }
 
 export async function sendPasswordReset(email: string) {
+    const resetRedirectUrl = process.env.NEXT_PUBLIC_SITE_URL
+        ? `${process.env.NEXT_PUBLIC_SITE_URL}/reset-password`
+        : `${window.location.origin}/reset-password`
+
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/reset-password`,
+        redirectTo: resetRedirectUrl,
     })
 
     if (error) {
