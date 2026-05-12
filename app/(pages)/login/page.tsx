@@ -97,7 +97,7 @@ export default function LoginPage() {
                             </Link>
                             <p>
                                 New here?{' '}
-                                <Link href="/register" className="font-semibold text-white hover:text-cyan-300">
+                                <Link href="/" className="font-semibold text-white hover:text-cyan-300">
                                     Create an account
                                 </Link>
                             </p>
